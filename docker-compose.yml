@@ -1,0 +1,24 @@
+# 一键启动：靶场 + MySQL。密码全部来自 .env（make env 生成），不写死在这里。
+services:
+  mock-site:
+    build: .
+    env_file: .env
+    ports: ["8000:8000"]
+
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?请先运行 make env}
+      MYSQL_DATABASE: ecomops
+      MYSQL_USER: ecomops
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?请先运行 make env}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    ports: ["${MYSQL_PORT:-3307}:3306"]
+    volumes: ["mysql-data:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      retries: 20
+
+volumes:
+  mysql-data:

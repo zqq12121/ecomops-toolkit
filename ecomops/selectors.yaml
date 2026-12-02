@@ -1,0 +1,42 @@
+# 选择器配置：每个字段是一个"候选列表"，按顺序尝试，第一个命中即用。
+# 页面改版时只需在列表里追加新选择器，无需改代码；命中非首选项会触发"疑似改版"告警。
+#   css:    CSS 选择器（省略 = 当前节点本身）
+#   attr:   text（默认，取文本）或属性名
+#   exists: true 表示只判断元素是否存在（布尔字段）
+
+search_page:
+  item: ["div.product-card", "li.goods-item"]
+  next_page: ["a.next", "a.pn-next"]
+  fields:
+    product_id: [{attr: data-pid}, {attr: data-sku}]
+    rank: [{attr: data-rank}, {attr: data-pos}]
+    title: [{css: a.title}, {css: a.g-name}]
+    price: [{css: span.price}, {css: em.p-price}]
+    original_price: [{css: del.original-price}, {css: s.p-origin}]
+    shop: [{css: span.shop}, {css: span.g-shop}]
+    sales: [{css: span.sales}, {css: span.g-sold}]
+    is_ad: [{css: span.ad-tag, exists: true}, {css: i.sponsor, exists: true}]
+
+home_ads:
+  item: ["div.ad-slot", "div.banner-item"]
+  fields:
+    slot_name: [{attr: data-slot}, {attr: data-name}]
+    position: [{attr: data-position}]
+    product_id: [{attr: data-pid}, {attr: data-sku}]
+    title: [{css: a.ad-title}, {css: a.b-name}]
+    price: [{css: span.ad-price}, {css: em.b-price}]
+    shop: [{css: span.ad-shop}, {css: span.b-shop}]
+
+# JSON 接口：点号路径，按顺序尝试
+api_search:
+  items: ["items", "data.list"]
+  total_pages: ["total_pages", "data.pages"]
+  fields:
+    product_id: ["id", "sku"]
+    rank: ["rank", "pos"]
+    title: ["title", "name"]
+    price: ["price", "sale_price"]
+    original_price: ["original_price", "list_price"]
+    shop: ["shop", "shop_name"]
+    sales: ["sales_text", "sold"]
+    is_ad: ["is_ad", "sponsored"]
